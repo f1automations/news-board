@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "brand": "Information Detox - I🧠P",
+  "date": "2026-12-10",
+  "timezone": "America/Vancouver",
+  "updated_at": "2026-12-10T08:49:00-07:00",
+  "opening": "Good morning. Four calm ones for your Thursday ☕",
+  "items": [
+    {
+      "emoji": "🏡",
+      "category": "local",
+      "text": "Surrey and Langley are under a yellow wind warning today, with gusts up to 90 km/h from mid-morning to early afternoon. Power outages and fallen branches are possible.",
+      "source_name": "Apna News",
+      "source_url": "https://apnanews.ca/surrey-langley-wind-warning-gusts-90-kmh-december-10/"
+    },
+    {
+      "emoji": "🏡",
+      "category": "local",
+      "text": "No developer has started presales for a concrete highrise in Metro Vancouver this year, a consulting firm says. Many units are still finishing, so the supply drop may only show up around 2029 to 2031.",
+      "source_name": "CBC News",
+      "source_url": "https://www.cbc.ca/news/canada/british-columbia/highrise-projects-hit-new-low-in-metro-vancouver-9.7454764"
+    },
+    {
+      "emoji": "🤖",
+      "category": "ai",
+      "text": "Google's Gemini agent for business is now open worldwide to companies of any size, including on self-serve team plans. A preview of \"minis\" also adds small agents for recurring tasks like reporting and onboarding.",
+      "source_name": "Google",
+      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+    },
+    {
+      "emoji": "🌱",
+      "category": "good_news",
+      "text": "McGill scientists built short, fully lab-made mRNA that could make personalized cancer vaccines faster to produce. In human cancer cells, it worked better than standard mRNA.",
+      "source_name": "McGill",
+      "source_url": "https://www.mcgill.ca/newsroom/channels/news/mcgill-scientists-develop-new-mini-mrna-platform-accelerate-personalized-cancer-vaccines-375971"
+    }
+  ]
+}

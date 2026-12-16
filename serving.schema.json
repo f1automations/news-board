@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Information Detox news board serving",
+  "type": "object",
+  "required": ["schema_version", "date", "opening", "items"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "brand": { "type": "string" },
+    "date": { "type": "string", "description": "YYYY-MM-DD in America/Vancouver" },
+    "timezone": { "type": "string" },
+    "updated_at": { "type": "string", "description": "ISO 8601 with offset" },
+    "opening": { "type": "string", "description": "Short opening line of the serving" },
+    "quiet": { "type": "boolean", "description": "true on a quiet morning with nothing worth showing" },
+    "items": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["emoji", "text"],
+        "properties": {
+          "emoji": { "type": "string" },
+          "category": { "type": "string", "enum": ["rates", "local", "ai", "markets", "world", "good_news"] },
+          "text": { "type": "string" },
+          "source_name": { "type": "string" },
+          "source_url": { "type": "string" }
+        }
+      }
+    }
+  }
+}

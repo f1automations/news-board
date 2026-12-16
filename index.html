@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111111">
+  <title>News Board · Information Detox - I🧠P</title>
+  <link rel="icon" href="brand/favicon.ico">
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="frame" id="frame">
+    <header class="brand">
+      <img class="brand-mark" src="brand/avatar-512.png" alt="" width="512" height="512">
+      <span class="brand-name">Information Detox - I🧠P</span>
+    </header>
+
+    <main class="stage" id="stage" aria-live="polite">
+      <section class="screen screen-opening" id="screen-opening" hidden>
+        <p class="opening-date" id="opening-date"></p>
+        <h1 class="opening-text" id="opening-text"></h1>
+        <span class="accent" aria-hidden="true"></span>
+        <p class="opening-clock" id="opening-clock"></p>
+      </section>
+
+      <section class="screen screen-item" id="screen-item" hidden>
+        <div class="item-emoji" id="item-emoji" aria-hidden="true"></div>
+        <p class="item-text" id="item-text"></p>
+        <span class="accent" aria-hidden="true"></span>
+        <p class="item-source" id="item-source"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="tagline">A calmer information diet.</p>
+      <p class="debug" id="debug" hidden></p>
+      <ol class="dots" id="dots" aria-hidden="true"></ol>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

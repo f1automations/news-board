@@ -1,0 +1,201 @@
+/* News Board · Information Detox - I🧠P
+   Sizing: 1rem = 1% of the screen height (capped for non-16:9 screens),
+   so the layout scales the same on 720p, 1080p and 4K. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --bg: #111111;
+  --text: #F9F5EE;
+  --soft: #EADCCF;
+  --accent: #FF4D8D;
+  --fade: 1400ms;
+}
+
+html {
+  font-size: 1vh;                    /* fallback for older browsers */
+  font-size: min(1vh, 0.5625vw);     /* 1% of a 16:9 screen's height */
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif,
+               "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.cursor-hidden, body.cursor-hidden * { cursor: none !important; }
+
+[hidden] { display: none !important; }
+
+/* Safe area: ~5% on every side (TV overscan). */
+.frame {
+  position: fixed;
+  top: 5vh; bottom: 5vh; left: 5vw; right: 5vw;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  transition: transform var(--fade) ease-in-out;
+}
+
+/* Top corner: brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+.brand-mark {
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  display: block;
+}
+.brand-name {
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--soft);
+}
+
+/* Middle: the screen that fades */
+.stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity var(--fade) ease-in-out;
+}
+.stage.is-faded { opacity: 0; }
+
+.screen {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 4rem 2rem 0.4rem;
+  max-width: 150rem;               /* comfortable line length */
+}
+.screen p, .screen h1 { margin: 0; }
+
+.accent {
+  display: block;
+  width: 6rem;
+  height: 0.35rem;
+  min-height: 2px;
+  border-radius: 1rem;
+  background: var(--accent);
+  margin: 4rem 0 2.6rem;
+}
+
+/* Opening screen */
+.opening-date {
+  font-size: 2.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--soft);
+  margin-bottom: 3rem !important;
+}
+.opening-text {
+  font-size: 6.4rem;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.opening-clock {
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Item screen */
+.item-emoji {
+  font-size: 8rem;
+  line-height: 1;
+  margin-bottom: 4rem;
+}
+.item-text {
+  font-size: 5.2rem;
+  font-weight: 450;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.item-source {
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: var(--soft);
+}
+
+/* Bottom corners */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+.tagline {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--soft);
+  opacity: 0.7;
+}
+.debug {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--soft);
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+.dots {
+  display: flex;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dots li {
+  width: 1rem;
+  height: 1rem;
+  min-width: 6px;
+  min-height: 6px;
+  border-radius: 50%;
+  background: var(--soft);
+  opacity: 0.22;
+  transition: opacity var(--fade) ease-in-out;
+}
+.dots li.is-active { opacity: 0.9; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fade: 600ms; }
+}
