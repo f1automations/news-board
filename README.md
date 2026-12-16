@@ -43,31 +43,18 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000` on that computer, or `http://<that-computer's-IP>:8000` from the TV's browser.
 
-## Daily update: replacing serving.json
+## Daily update: automatic and free
 
-Each morning, replace **one file**, `serving.json`, in the `main` branch. GitHub Pages republishes in about a minute, and the TV picks it up within 5 minutes after that. The format is in `serving.schema.json`, and `serving.sample.json` is a full example. A file that doesn't match the format is ignored, and yesterday's serving stays up.
+Every morning at about **8:07 AM Vancouver time**, a GitHub Action (`.github/workflows/daily-serving.yml`) runs `scripts/build-serving.mjs`. No AI, no accounts, no cost on a public repo. It:
+1. Reads the RSS feeds of curated good-news outlets: Good News Network, Positive News, Reasons to be Cheerful.
+2. Picks up to 4 stories from the last 2 days (widening to 4 days if it finds fewer than 3), at most 2 per outlet. It skips anything already shown and anything that mentions war, crime, elections and similar.
+3. Writes `serving.json`: each item is the outlet's headline plus the first sentence of its summary, with a fitting emoji. Then it commits the file, and the TV picks it up within about 5 minutes.
 
-**By hand (2 minutes):** on github.com, open `serving.json` → pencil icon (Edit) → paste the new serving → **Commit changes**.
+If the feeds are down or nothing new turns up, it changes nothing, and the board keeps the last serving.
 
-**Automatically (for Grok Bot, or any tool that can make a web request, such as an n8n "GitHub → Edit a file" step):**
-1. Create a GitHub **fine-grained token**: Settings → Developer settings → Fine-grained tokens → only the repository `f1automations/news-board` → permission **Contents: Read and write**. Set an expiry date and a calendar reminder to renew it.
-2. Each morning, send the new file to GitHub's API:
-
-```
-TOKEN=github_pat_xxx   # keep this secret
-API=https://api.github.com/repos/f1automations/news-board/contents/serving.json
-SHA=$(curl -s -H "Authorization: Bearer $TOKEN" "$API" | jq -r .sha)
-curl -s -X PUT -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" "$API" \
-  -d "{\"message\":\"Serving $(date +%F)\",\"content\":\"$(base64 < serving.json | tr -d '\n')\",\"sha\":\"$SHA\"}"
-```
-
-### Telling Grok Bot to send good news only
-
-Without this, most servings contain only 1 good-news item. Add this to Grok Bot's daily instructions:
-
-```
-Board serving rules: pick 3 to 5 genuinely good-news stories only (progress, recoveries, discoveries, kindness, solutions). No conflict, crime, disasters, politics or market swings, and nothing framed as "good news, but...". Every item gets "category": "good_news". Use one fitting emoji per item (🌱 by default). Opening line: one short, warm sentence that matches the number of items. If fewer than 3 real good-news stories exist, send fewer; if none, send "items": [] and "quiet": true with a calm opening line.
-```
+- **Run it now:** repo → **Actions** → **Daily good news serving** → **Run workflow**.
+- **Change the outlets, the number of stories or the skip words:** edit the settings at the top of `scripts/build-serving.mjs`.
+- **Replace the serving by hand:** on github.com, open `serving.json` → pencil icon (Edit) → paste → **Commit changes**. The format is in `serving.schema.json`, and a file that doesn't match it is ignored.
 
 ## Putting it on the TV
 

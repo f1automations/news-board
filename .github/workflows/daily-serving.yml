@@ -1,0 +1,51 @@
+name: Daily good news serving
+
+# Every morning: pull good news from curated RSS feeds and update serving.json.
+# Free on public repos. GitHub cron is in UTC: 15:07 UTC = 8:07 AM in Vancouver (UTC-7).
+on:
+  schedule:
+    - cron: '7 15 * * *'
+  workflow_dispatch: {}   # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: daily-serving
+  cancel-in-progress: false
+
+jobs:
+  serve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build serving.json from good-news feeds
+        run: node scripts/build-serving.mjs
+
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- serving.json; then
+            echo "serving.json unchanged; nothing to publish."
+            exit 0
+          fi
+          git config user.name "news-board bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add serving.json
+          git commit -m "Serving $(TZ=America/Vancouver date +%F) (good news feed)"
+          git push
+          echo "published=yes" >> "$GITHUB_OUTPUT"
+        id: commit
+
+      # Pushes made by a workflow may not start a Pages rebuild on their own, so ask for one.
+      - name: Rebuild the site
+        if: steps.commit.outputs.published == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Rebuild request failed; Pages may still rebuild on its own."
