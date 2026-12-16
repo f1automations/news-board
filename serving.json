@@ -1,32 +1,18 @@
 {
   "schema_version": 1,
   "brand": "Information Detox - I🧠P",
-  "date": "2026-12-16",
+  "date": "2026-12-15",
   "timezone": "America/Vancouver",
-  "updated_at": "2026-12-16T00:02:16-07:00",
-  "opening": "Good morning. Three bright ones for your Wednesday 🌱",
+  "updated_at": "2026-12-15T23:10:38-08:00",
+  "opening": "Good morning. One bright one for your Tuesday 🌱",
   "quiet": false,
   "items": [
     {
-      "emoji": "🐊",
+      "emoji": "📚",
       "category": "good_news",
-      "text": "Colombia released 19 critically endangered Orinoco crocodiles into the Tomo River in El Tuparro National Park. Nine carry trackers so researchers can follow how the reintroduction goes.",
-      "source_name": "Colombia One",
-      "source_url": "https://colombiaone.com/2026/12/15/colombia-releases-19-critically-endangered-orinoco-crocodiles-into-the-wild/"
-    },
-    {
-      "emoji": "🔬",
-      "category": "good_news",
-      "text": "Researchers at the University of Colorado Boulder described a new shrew from the San Juan Mountains. It is the first new U.S. land mammal named from freshly collected specimens since 1938.",
-      "source_name": "Phys.org",
-      "source_url": "https://phys.org/news/2026-12-mammal-decades-colorado-mountains.html"
-    },
-    {
-      "emoji": "🚦",
-      "category": "good_news",
-      "text": "Vancouver's Broadway is reopening to four lanes between Cambie and Alberta streets about a month ahead of schedule, ending the last full road closure for the SkyTrain extension.",
-      "source_name": "CBC News",
-      "source_url": "https://www.cbc.ca/news/canada/british-columbia/broadway-closure-cambie-street-alberta-street-9.7461496"
+      "text": "Why Teachers Are Bringing Food Into Classrooms. Last year, when Samuel Hill was a junior in high school, he tried Quorn, a meat substitute made from fungus, for the first time.",
+      "source_name": "Reasons to be Cheerful",
+      "source_url": "https://reasonstobecheerful.world/why-teachers-are-bringing-food-into-classrooms/"
     }
   ]
 }
