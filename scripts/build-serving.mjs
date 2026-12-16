@@ -88,6 +88,9 @@ export function pickEmoji(s) {
 
 const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
 function vancouverNow(now = new Date()) {
+  // The workflow passes these from the system's `date`, whose time-zone data is current.
+  const { SERVING_DATE, SERVING_WEEKDAY, SERVING_ISO } = process.env;
+  if (SERVING_DATE && SERVING_WEEKDAY && SERVING_ISO) return { date: SERVING_DATE, weekday: SERVING_WEEKDAY, iso: SERVING_ISO };
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
     timeZone: TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
@@ -103,11 +106,15 @@ function vancouverNow(now = new Date()) {
 
 export function buildServing(allItems, previousUrls = new Set(), now = new Date()) {
   const seen = new Set();
+  const log = (label, list) => { if (!process.env.QUIET) console.log(`  ${label}: ${list.length}`); return list; };
+  log('fetched', allItems);
   const usable = allItems
     .filter(it => !isNaN(it.date) && it.date <= new Date(now.getTime() + 3600e3))
-    .filter(it => !previousUrls.has(it.link) && !SKIP_WORDS.test(it.title + ' ' + it.desc))
+    .filter(it => !previousUrls.has(it.link))
+    .filter(it => !SKIP_WORDS.test(toText(it.title, it.desc)))
     .filter(it => { const k = it.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
     .sort((a, b) => b.date - a.date);
+  log('usable (dated, new, not skipped, unique)', usable);
 
   let picked = [];
   for (const hours of FRESH_HOURS) {

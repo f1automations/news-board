@@ -27,7 +27,11 @@ jobs:
           node-version: 20
 
       - name: Build serving.json from good-news feeds
-        run: node scripts/build-serving.mjs
+        run: |
+          export SERVING_DATE="$(TZ=America/Vancouver date +%F)"
+          export SERVING_WEEKDAY="$(TZ=America/Vancouver date +%A)"
+          export SERVING_ISO="$(TZ=America/Vancouver date +%Y-%m-%dT%H:%M:%S%:z)"
+          node scripts/build-serving.mjs
 
       - name: Commit if it changed
         run: |
