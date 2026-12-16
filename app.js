@@ -20,6 +20,9 @@
     nightlyReloadHour: 4,           // 4 AM local: refresh the page itself once a day
     storageKey: 'newsboard.lastGood.v1',
     quietLine: 'A quiet day. Nothing to catch up on.',
+    // Good news only (default). Add ?show=all to the link to see every item again.
+    goodNewsOnly: params.get('show') !== 'all',
+    noGoodNewsLine: 'No good news made the cut today. Back tomorrow 🌱',
     debug: params.get('debug') === '1'
   };
   CONFIG.rotateMs = Math.max(CONFIG.rotateMs, CONFIG.minMs);
@@ -103,18 +106,45 @@
     return serving.items.filter(function (it) { return it.text.trim() !== ''; });
   }
 
+  // Good news = category "good_news"; if an item has no category, the 🌱 emoji counts.
+  function isGoodNews(it) {
+    if ('category' in it) return it.category === 'good_news';
+    return it.emoji.indexOf('🌱') !== -1;
+  }
+
+  // The items that actually go on screen.
+  function shownItems(serving) {
+    var items = displayItems(serving);
+    return CONFIG.goodNewsOnly ? items.filter(isGoodNews) : items;
+  }
+
+  // The serving's own opening line, unless the good-news filter removed items
+  // (then the editor's line, e.g. "Four calm ones", would no longer be true).
+  function openingLine(serving) {
+    if (!serving) return CONFIG.quietLine;
+    var all = displayItems(serving), shown = shownItems(serving);
+    var own = serving.opening.trim();
+    if (shown.length === all.length) return own || CONFIG.quietLine;
+    if (shown.length === 0) return CONFIG.noGoodNewsLine;
+    var day = servingDate(serving.date) || new Date();
+    return 'Some good news for your ' + day.toLocaleDateString('en-US', { weekday: 'long' }) + ' 🌱';
+  }
+
   // A serving is worth showing if it has items, or the editor marked the day quiet.
   function isUsable(serving) {
     return displayItems(serving).length > 0 || serving.quiet === true;
   }
 
   // "2026-12-10" -> "Thursday, December 10" (no timezone shifting).
-  function formatServingDate(s) {
+  function servingDate(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
-    if (!m) return '';
+    if (!m) return null;
     var d = new Date(+m[1], +m[2] - 1, +m[3]);
-    if (isNaN(d.getTime())) return '';
-    return formatDate(d);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function formatServingDate(s) {
+    var d = servingDate(s);
+    return d ? formatDate(d) : '';
   }
   function formatDate(d) {
     return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
@@ -144,7 +174,7 @@
   function buildScreens(serving) {
     var screens = [{ type: 'opening' }];
     if (serving) {
-      displayItems(serving).forEach(function (item) { screens.push({ type: 'item', item: item }); });
+      shownItems(serving).forEach(function (item) { screens.push({ type: 'item', item: item }); });
     }
     return screens;
   }
@@ -168,7 +198,7 @@
     if (screen.type === 'opening') {
       var s = state.serving;
       el.openingDate.textContent = (s && formatServingDate(s.date)) || formatDate(new Date());
-      el.openingText.textContent = (s && s.opening.trim()) || CONFIG.quietLine;
+      el.openingText.textContent = openingLine(s);
       updateClock();
       el.item.hidden = true;
       el.opening.hidden = false;
@@ -323,7 +353,7 @@
     if (!CONFIG.debug) return;
     el.debug.hidden = false;
     el.debug.textContent =
-      'rotate ' + Math.round(CONFIG.rotateMs / 1000) + 's · refresh ' + Math.round(CONFIG.refreshMs / 1000) + 's' +
+      (CONFIG.goodNewsOnly ? 'good news only · ' : 'all items · ') + 'rotate ' + Math.round(CONFIG.rotateMs / 1000) + 's · refresh ' + Math.round(CONFIG.refreshMs / 1000) + 's' +
       ' · last ok ' + (state.lastFetchOk ? formatClock(state.lastFetchOk) : '–') +
       (state.serving ? ' · serving ' + state.serving.date : '') +
       (state.lastError ? ' · ' + state.lastError : '');

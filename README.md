@@ -1,6 +1,11 @@
 # News Board · Information Detox - I🧠P
 
-A calm, full-screen news board for the TV. It shows the day's serving (`serving.json`) one screen at a time: the opening line with the date and clock, then each item, then it starts over.
+A calm, full-screen **good news** board for the TV. It shows the day's serving (`serving.json`) one screen at a time: the opening line with the date and clock, then each good-news item, then it starts over.
+
+**Good news only:** the board shows just the items marked `"category": "good_news"` (or, if an item has no category, the 🌱 emoji). Everything else in the file is skipped.
+- If some items were skipped, the opening line becomes "Some good news for your <day> 🌱", because the editor's own line ("Four calm ones…") would no longer be true.
+- If no item is good news, it shows "No good news made the cut today. Back tomorrow 🌱".
+- Add `?show=all` to the link to show every item again.
 
 **Live link:** https://f1automations.github.io/news-board/
 
@@ -11,6 +16,7 @@ A calm, full-screen news board for the TV. It shows the day's serving (`serving.
 | `…/news-board/` | Normal use: next screen every 60 minutes |
 | `…/news-board/?rotate=30m` | Next screen every 30 minutes (also `10s`, `5m`, `2h`) |
 | `…/news-board/?rotate=10s` | Quick test: see the whole loop in about a minute |
+| `…/news-board/?show=all` | Show every item, not only good news |
 | `…/news-board/?debug=1` | Adds a small status line: last update and any file error |
 
 The board checks `serving.json` every 5 minutes. A new serving fades in on its own, starting from the opening line.
@@ -53,6 +59,14 @@ API=https://api.github.com/repos/f1automations/news-board/contents/serving.json
 SHA=$(curl -s -H "Authorization: Bearer $TOKEN" "$API" | jq -r .sha)
 curl -s -X PUT -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" "$API" \
   -d "{\"message\":\"Serving $(date +%F)\",\"content\":\"$(base64 < serving.json | tr -d '\n')\",\"sha\":\"$SHA\"}"
+```
+
+### Telling Grok Bot to send good news only
+
+Without this, most servings contain only 1 good-news item. Add this to Grok Bot's daily instructions:
+
+```
+Board serving rules: pick 3 to 5 genuinely good-news stories only (progress, recoveries, discoveries, kindness, solutions). No conflict, crime, disasters, politics or market swings, and nothing framed as "good news, but...". Every item gets "category": "good_news". Use one fitting emoji per item (🌱 by default). Opening line: one short, warm sentence that matches the number of items. If fewer than 3 real good-news stories exist, send fewer; if none, send "items": [] and "quiet": true with a calm opening line.
 ```
 
 ## Putting it on the TV
