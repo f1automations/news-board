@@ -46,9 +46,9 @@ Then open `http://localhost:8000` on that computer, or `http://<that-computer's-
 ## Daily update: automatic and free
 
 Every morning at about **8:07 AM Vancouver time**, a GitHub Action (`.github/workflows/daily-serving.yml`) runs `scripts/build-serving.mjs`. No AI, no accounts, no cost on a public repo. It:
-1. Reads the RSS feeds of curated good-news outlets: Good News Network, Positive News, Reasons to be Cheerful.
+1. Reads the RSS feeds of curated good-news outlets: Good News Network and Reasons to be Cheerful. Positive News blocks automated readers, so it isn't included.
 2. Picks up to 4 stories from the last 2 days (widening to 4 days if it finds fewer than 3), at most 2 per outlet. It skips anything already shown and anything that mentions war, crime, elections and similar.
-3. Writes `serving.json`: each item is the outlet's headline plus the first sentence of its summary, with a fitting emoji. Then it commits the file, and the TV picks it up within about 5 minutes.
+3. Writes `serving.json`: each item is the outlet's headline plus the first sentence of its summary, with a fitting emoji. The emoji is picked from the headline (🌱 if nothing fits). Then it commits the file, and the TV picks it up within about 5 minutes.
 
 If the feeds are down or nothing new turns up, it changes nothing, and the board keeps the last serving.
 

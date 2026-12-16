@@ -10,7 +10,6 @@ import { readFileSync, writeFileSync } from 'node:fs';
 // ---------------------------------------------------------------- settings
 const FEEDS = [
   { name: 'Good News Network', url: 'https://www.goodnewsnetwork.org/feed/' },
-  { name: 'Positive News', url: 'https://www.positive.news/feed/' },
   { name: 'Reasons to be Cheerful', url: 'https://reasonstobecheerful.world/feed/' },
 ];
 const MAX_ITEMS = 4;           // the board allows up to 5
@@ -141,7 +140,7 @@ export function buildServing(allItems, previousUrls = new Set(), now = new Date(
     opening: `Good morning. ${NUMBERS[picked.length]} bright ${picked.length === 1 ? 'one' : 'ones'} for your ${t.weekday} 🌱`,
     quiet: false,
     items: picked.map(it => ({
-      emoji: pickEmoji(it.title + ' ' + it.desc),
+      emoji: pickEmoji(it.title),
       category: 'good_news',
       text: toText(it.title, it.desc),
       source_name: it.feed,
