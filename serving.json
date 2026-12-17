@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
   "brand": "Information Detox - I🧠P",
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "timezone": "America/Vancouver",
-  "updated_at": "2026-12-16T15:35:52-07:00",
-  "opening": "Good morning. Three bright ones for your Wednesday 🌱",
+  "updated_at": "2026-12-17T12:40:41-07:00",
+  "opening": "Good morning. Three bright ones for your Thursday 🌱",
   "quiet": false,
   "items": [
     {
       "emoji": "🌱",
       "category": "good_news",
-      "text": "First Responders Execute Daring Road Tunnel Rescue Moments Before Massive Fireball. First responders executed a daring and successful rescue of trapped drivers from a 15-car pile-up inside a tunnel in Nevada.",
+      "text": "Key ‘Missing Link’ Now Connects Belgium-Sized Area of Jaguar Habitat, Containing Over 1,000 Cats. 6 million-acre wildlife corridor through the world’s largest wetland.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/first-responders-execute-daring-road-tunnel-rescue-moments-before-massive-fireball/"
+      "source_url": "https://www.goodnewsnetwork.org/key-missing-link-now-connects-belgium-sized-area-of-jaguar-habitat-containing-over-1000-cats/"
     },
     {
       "emoji": "🤝",
       "category": "good_news",
-      "text": "Food Banks Nationwide See Millions of Dollars After Mackenzie Scott’s Record $1 Billion Donation.",
+      "text": "Meet the 105-Year-Old Prom Queen. See How Her Community Came Together to Celebrate her Big Day.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/mackenzie-scott-feeding-america-food-banks/"
+      "source_url": "https://www.goodnewsnetwork.org/105-year-old-winter-wonderland-prom-germantown/"
     },
     {
       "emoji": "🌱",
       "category": "good_news",
-      "text": "What We’re Reading: Fog to the Rescue. Welcome back to our weekly behind-the-scenes glimpse at what’s getting our team talking.",
+      "text": "Nature Has Been Talking All Along. We’re Finally Learning to Listen. At a Bionic and the Wires concert, the headliners aren’t human.",
       "source_name": "Reasons to be Cheerful",
-      "source_url": "https://reasonstobecheerful.world/what-were-reading-fog-catchers-serbia/"
+      "source_url": "https://reasonstobecheerful.world/finally-learning-to-listen-to-nature-soundscapes/"
     }
   ]
 }
