@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
   "brand": "Information Detox - I🧠P",
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "timezone": "America/Vancouver",
-  "updated_at": "2026-12-17T12:40:41-07:00",
-  "opening": "Good morning. Three bright ones for your Thursday 🌱",
+  "updated_at": "2026-12-18T12:40:34-07:00",
+  "opening": "Good morning. Three bright ones for your Friday 🌱",
   "quiet": false,
   "items": [
     {
-      "emoji": "🌱",
+      "emoji": "🔬",
       "category": "good_news",
-      "text": "Key ‘Missing Link’ Now Connects Belgium-Sized Area of Jaguar Habitat, Containing Over 1,000 Cats. 6 million-acre wildlife corridor through the world’s largest wetland.",
+      "text": "‘Built by Galileo’–the Newly-Discovered Words Changing the History of the Telescope.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/key-missing-link-now-connects-belgium-sized-area-of-jaguar-habitat-containing-over-1000-cats/"
+      "source_url": "https://www.goodnewsnetwork.org/built-by-galileo-the-newly-discovered-words-changing-the-history-of-the-telescope/"
     },
     {
-      "emoji": "🤝",
+      "emoji": "🐾",
       "category": "good_news",
-      "text": "Meet the 105-Year-Old Prom Queen. See How Her Community Came Together to Celebrate her Big Day.",
+      "text": "Critically-Endangered Crocodile Reintroduction Celebrated as ‘Miracle on the Orinoco’.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/105-year-old-winter-wonderland-prom-germantown/"
+      "source_url": "https://www.goodnewsnetwork.org/critically-endangered-crocodile-reintroduction-celebrated-as-miracle-on-the-orinoco/"
     },
     {
       "emoji": "🌱",
       "category": "good_news",
-      "text": "Nature Has Been Talking All Along. We’re Finally Learning to Listen. At a Bionic and the Wires concert, the headliners aren’t human.",
+      "text": "The Traveling Museum of Palestinian Nature. This article was produced by bioGraphic, an independent, nonprofit magazine that publishes journalism about biodiversity and conservation.",
       "source_name": "Reasons to be Cheerful",
-      "source_url": "https://reasonstobecheerful.world/finally-learning-to-listen-to-nature-soundscapes/"
+      "source_url": "https://reasonstobecheerful.world/traveling-museum-of-palestinian-nature/"
     }
   ]
 }
