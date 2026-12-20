@@ -173,6 +173,16 @@ async function fetchFeed(feed) {
 }
 
 async function main() {
+  // The workflow tries several times each morning (GitHub may delay scheduled runs by hours).
+  // The first run that gets through publishes; later ones stop here. FORCE=1 overrides.
+  try {
+    const current = JSON.parse(readFileSync(OUT, 'utf8'));
+    if (current.date === vancouverNow().date && process.env.FORCE !== '1') {
+      console.log(`Today's serving (${current.date}) is already published; nothing to do.`);
+      return;
+    }
+  } catch { /* no usable current file: build one */ }
+
   const results = await Promise.allSettled(FEEDS.map(fetchFeed));
   const all = [];
   results.forEach((r, i) => {

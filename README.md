@@ -45,14 +45,14 @@ Then open `http://localhost:8000` on that computer, or `http://<that-computer's-
 
 ## Daily update: automatic and free
 
-Every morning at about **8:07 AM Vancouver time**, a GitHub Action (`.github/workflows/daily-serving.yml`) runs `scripts/build-serving.mjs`. No AI, no accounts, no cost on a public repo. It:
+Every morning before you wake up, a GitHub Action (`.github/workflows/daily-serving.yml`) runs `scripts/build-serving.mjs`. No AI, no accounts, no cost on a public repo. It:
 1. Reads the RSS feeds of curated good-news outlets: Good News Network and Reasons to be Cheerful. Positive News blocks automated readers, so it isn't included.
 2. Picks up to 4 stories from the last 2 days (widening to 4 days if it finds fewer than 3), at most 2 per outlet. It skips anything already shown and anything that mentions war, crime, elections and similar.
 3. Writes `serving.json`: each item is the outlet's headline plus the first sentence of its summary, with a fitting emoji. The emoji is picked from the headline (🌱 if nothing fits). Then it commits the file, and the TV picks it up within about 5 minutes.
 
-If the feeds are down or nothing new turns up, it changes nothing, and the board keeps the last serving.
+It tries at about 3, 5 and 7 AM Vancouver time, because GitHub often starts free scheduled jobs hours late. The first try that runs publishes, and the later ones stop. If the feeds are down or nothing new turns up, it changes nothing, and the board keeps the last serving.
 
-- **Run it now:** repo → **Actions** → **Daily good news serving** → **Run workflow**.
+- **Run it now:** repo → **Actions** → **Daily good news serving** → **Run workflow**. If today's news is already up, it does nothing unless you tick **force**.
 - **Change the outlets, the number of stories or the skip words:** edit the settings at the top of `scripts/build-serving.mjs`.
 - **Replace the serving by hand:** on github.com, open `serving.json` → pencil icon (Edit) → paste → **Commit changes**. The format is in `serving.schema.json`, and a file that doesn't match it is ignored.
 
