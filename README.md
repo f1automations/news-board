@@ -79,13 +79,24 @@ Most reliable, and it restarts on its own. Use Chrome or Chromium.
 
 To leave kiosk mode: `Alt+F4` (Windows/Linux) or `Cmd+Q` (Mac).
 
-### 2. Fire TV Stick or Google TV stick
+### 2. Fire TV Stick (step by step)
 
-1. Install a browser app: **Amazon Silk** on Fire TV, or a TV browser from the Play Store on Google TV (for example TV Bro).
-2. Open the live link, then choose **full screen** in the browser's menu. Set the link as the home page so it opens straight to the board.
-3. Turn off the screensaver: Fire TV → Settings → Display & Sounds → Screensaver → Start Time → **Never**. Google TV → Settings → System → Energy / Ambient mode → longest or **Never**.
+**Plug in**
+1. Plug the stick into a free HDMI port on the TV. Power it from its own wall adapter, not the TV's USB port, so it stays on and doesn't restart every time the TV does.
+2. Switch the TV to that HDMI input.
 
-Sticks may not reopen the browser by themselves after a power cut. If that matters, a dedicated kiosk browser app (for example Fully Kiosk Browser) can start on boot.
+**Install the browser and open the board**
+1. On the Fire TV home screen, open **Find** (magnifying glass) → type **Silk** → install **Amazon Silk Browser**.
+2. Open Silk and type the link: `f1automations.github.io/news-board/`. Typing is quicker with the free **Amazon Fire TV** phone app, which gives you a phone keyboard.
+3. Press the remote's **Menu** button (☰) and choose **full screen**. Then bookmark the page (in the same menu), so next time it's two clicks away.
+
+**Keep it on all day**
+1. Fire TV → **Settings → Display & Sounds → Screensaver → Start Time → Never**.
+2. If your model has **Settings → Display & Sounds → Power Controls** (or a **Sleep** setting), set it to **Never** as well.
+3. Samsung TV → **Settings → General → Eco Solution → Auto Power Off → Off**. Otherwise the TV turns itself off after about 4 hours without a remote press.
+4. Samsung TV → **Picture → Picture Size → Screen Fit** (or "Just Scan"), so the edges aren't cut off.
+
+**After a power cut:** turn the TV on, open Silk, and pick the bookmark. Silk can't start by itself; a paid kiosk app such as Fully Kiosk Browser can, but newer Fire TV models may not allow installing it.
 
 ### 3. Apple TV
 
