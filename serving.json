@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
   "brand": "Information Detox - I🧠P",
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "timezone": "America/Vancouver",
-  "updated_at": "2026-12-20T12:15:01-07:00",
-  "opening": "Good morning. Three bright ones for your Sunday 🌱",
+  "updated_at": "2026-12-21T12:51:05-07:00",
+  "opening": "Good morning. Three bright ones for your Monday 🌱",
   "quiet": false,
   "items": [
     {
-      "emoji": "🌱",
+      "emoji": "🌳",
       "category": "good_news",
-      "text": "Eating Walnuts Can Lower Cholesterol, Alzheimer’s Risk, Heart Stress – And Now Diabetes. Walnuts have been linked to lowering cholesterol, boosting heart health, and may could even prevent Alzheimer’s disease.",
+      "text": "Solar Panels Power Ohio Water Treatment Plant While Floating on its Reservoir. Clearing two hurdles in one jump, an Ohio city has reined in a water utility’s power consumption with a floating solar panel array on its reservoir.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/eating-walnuts-can-lower-cholesterol-and-now-diabetes/"
+      "source_url": "https://www.goodnewsnetwork.org/solar-panels-power-ohio-water-treatment-plant-while-floating-on-its-reservoir/"
     },
     {
       "emoji": "🌱",
       "category": "good_news",
-      "text": "Good News in History, December 20. 23 years ago today, Gangs of New York premiered in theaters.",
+      "text": "Singing Amazon Driver Receives More than $5,000 After Viral Video.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/events061220/"
+      "source_url": "https://www.goodnewsnetwork.org/singing-amazon-driver-amos-jackson-5170-christmas-surprise/"
     },
     {
-      "emoji": "🌱",
+      "emoji": "🌳",
       "category": "good_news",
-      "text": "The Traveling Museum of Palestinian Nature. This article was produced by bioGraphic, an independent, nonprofit magazine that publishes journalism about biodiversity and conservation.",
+      "text": "How Bogotá Took Back Its Streets With Paint and Plants. The junction between Calle 75 and Carrera 22 used to be a pedestrian’s nightmare, recalls Johanna Morales.",
       "source_name": "Reasons to be Cheerful",
-      "source_url": "https://reasonstobecheerful.world/traveling-museum-of-palestinian-nature/"
+      "source_url": "https://reasonstobecheerful.world/bogota-barrios-vitales/"
     }
   ]
 }
