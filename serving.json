@@ -1,25 +1,32 @@
 {
   "schema_version": 1,
   "brand": "Information Detox - I🧠P",
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "timezone": "America/Vancouver",
-  "updated_at": "2026-12-22T10:36:25-07:00",
-  "opening": "Good morning. Two bright ones for your Tuesday 🌱",
+  "updated_at": "2026-12-23T10:25:53-07:00",
+  "opening": "Good morning. Three bright ones for your Wednesday 🌱",
   "quiet": false,
   "items": [
     {
       "emoji": "🌱",
       "category": "good_news",
-      "text": "Gold Coins Clinking into Salvation Army Kettles: $1,000 Coin in Springfield, $2,000 in PA.",
+      "text": "His Grandfather Represented MLK. Now This Judge Is Going Viral for Freeing a Wrongfully Convicted Man.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/gold-coins-clinking-into-salvation-army-kettles-1000-coin-in-springfield-2000-in-pa/"
+      "source_url": "https://www.goodnewsnetwork.org/his-grandfather-represented-mlk-now-this-judge-is-going-viral-for-freeing-a-wrongfully-convicted-man/"
     },
     {
       "emoji": "🌱",
       "category": "good_news",
-      "text": "A Faint Cry Led Rescuers to Lost Boy Who Survived a Freezing Arizona Mountain Night.",
+      "text": "Santa Still Reaches the Most Remote Places on Earth Thanks to the Longest-Running Humanitarian Mission. com, which is part of The Foundation for a Better Life.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/6-yo-found-alive-after-spending-a-freezing-night-alone-lost-in-the-arizona-high-desert/"
+      "source_url": "https://www.goodnewsnetwork.org/operation-christmas-drop-record-300-bundles-remote-pacific-islands/"
+    },
+    {
+      "emoji": "🌱",
+      "category": "good_news",
+      "text": "Reasons to be Cheerful’s 2026 Annual Report. Readers.",
+      "source_name": "Reasons to be Cheerful",
+      "source_url": "https://reasonstobecheerful.world/2026-annual-report/"
     }
   ]
 }
