@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
   "brand": "Information Detox - I🧠P",
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "timezone": "America/Vancouver",
-  "updated_at": "2026-12-24T10:20:25-07:00",
-  "opening": "Good morning. Three bright ones for your Thursday 🌱",
+  "updated_at": "2026-12-25T10:16:09-07:00",
+  "opening": "Good morning. Three bright ones for your Friday 🌱",
   "quiet": false,
   "items": [
     {
-      "emoji": "🌊",
+      "emoji": "🌱",
       "category": "good_news",
-      "text": "Seoul Sees Return of Eurasian Otters After 30 Years of Absence in the Han River. An apex predator has reclaimed its spot at the top of the food chain in a crowded river in one of the world’s largest metropolises.",
+      "text": "Buddhist Kingdom Becomes 48th Nation to Eradicate Malaria. The World Health Organization (WHO) has certified the Himalayan state of Bhutan as malaria-free, marking a culmination of six decades of constant work.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/seoul-sees-return-of-eurasian-otters-after-30-years-of-absence-in-the-han-river/"
+      "source_url": "https://www.goodnewsnetwork.org/buddhist-kingdom-becomes-48th-nation-to-eradicate-malaria/"
     },
     {
-      "emoji": "📚",
+      "emoji": "🤝",
       "category": "good_news",
-      "text": "Three Inmates Rush Into Burning Home to Rescue 2 Children and Their Grandmother. Three inmates on their morning commute to work spotted smoke pouring from a house and ran inside.",
+      "text": "17-Year-Old ‘Sock Kid’ Collects and Donates More than 20,000 Winter Items Over 10 Years. Aiden Silverton was 7 when he spotted a hole in a stranger’s sock.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/kentucky-inmates-rescue-children-grandmother-burning-home/"
+      "source_url": "https://www.goodnewsnetwork.org/sock-kid-aiden-silverton-20836-winter-items/"
     },
     {
-      "emoji": "🌳",
+      "emoji": "🌱",
       "category": "good_news",
-      "text": "How Bogotá Took Back Its Streets With Paint and Plants. The junction between Calle 75 and Carrera 22 used to be a pedestrian’s nightmare, recalls Johanna Morales.",
+      "text": "Reasons to be Cheerful’s 2026 Annual Report. Readers.",
       "source_name": "Reasons to be Cheerful",
-      "source_url": "https://reasonstobecheerful.world/bogota-barrios-vitales/"
+      "source_url": "https://reasonstobecheerful.world/2026-annual-report/"
     }
   ]
 }
