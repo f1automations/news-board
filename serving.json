@@ -1,32 +1,25 @@
 {
   "schema_version": 1,
   "brand": "Information Detox - I🧠P",
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "timezone": "America/Vancouver",
-  "updated_at": "2026-12-25T10:16:09-07:00",
-  "opening": "Good morning. Three bright ones for your Friday 🌱",
+  "updated_at": "2026-12-26T09:28:49-07:00",
+  "opening": "Good morning. Two bright ones for your Saturday 🌱",
   "quiet": false,
   "items": [
     {
       "emoji": "🌱",
       "category": "good_news",
-      "text": "Buddhist Kingdom Becomes 48th Nation to Eradicate Malaria. The World Health Organization (WHO) has certified the Himalayan state of Bhutan as malaria-free, marking a culmination of six decades of constant work.",
+      "text": "He Bought a Pool Table After Winning the Lottery—Now He’s a World Champion. A lucky lotto winner who bought a billiard table with his winnings is celebrating again—after becoming a world champion in the sport.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/buddhist-kingdom-becomes-48th-nation-to-eradicate-malaria/"
+      "source_url": "https://www.goodnewsnetwork.org/he-bought-a-pool-table-after-winning-the-lottery-now-hes-a-world-champion/"
     },
     {
-      "emoji": "🤝",
+      "emoji": "🔬",
       "category": "good_news",
-      "text": "17-Year-Old ‘Sock Kid’ Collects and Donates More than 20,000 Winter Items Over 10 Years. Aiden Silverton was 7 when he spotted a hole in a stranger’s sock.",
+      "text": "Eating Hard Cheeses Can be Good for Your heart, New Study Says. Eating moderate amounts of hard cheese is not bad for the heart after all, according to new research.",
       "source_name": "Good News Network",
-      "source_url": "https://www.goodnewsnetwork.org/sock-kid-aiden-silverton-20836-winter-items/"
-    },
-    {
-      "emoji": "🌱",
-      "category": "good_news",
-      "text": "Reasons to be Cheerful’s 2026 Annual Report. Readers.",
-      "source_name": "Reasons to be Cheerful",
-      "source_url": "https://reasonstobecheerful.world/2026-annual-report/"
+      "source_url": "https://www.goodnewsnetwork.org/eating-hard-cheeses-can-be-good-for-your-heart-new-study-says/"
     }
   ]
 }
